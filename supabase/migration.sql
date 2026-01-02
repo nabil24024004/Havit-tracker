@@ -22,20 +22,15 @@ CREATE TABLE IF NOT EXISTS public.profiles (
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 
 -- Policies: Users can only access their own profile
-CREATE POLICY "Users can view own profile"
-  ON public.profiles
-  FOR SELECT
-  USING (auth.uid() = id);
+-- Policies: Users can only access their own profile
+DROP POLICY IF EXISTS "Users can view own profile" ON public.profiles;
+CREATE POLICY "Users can view own profile" ON public.profiles FOR SELECT USING (auth.uid() = id);
 
-CREATE POLICY "Users can update own profile"
-  ON public.profiles
-  FOR UPDATE
-  USING (auth.uid() = id);
+DROP POLICY IF EXISTS "Users can update own profile" ON public.profiles;
+CREATE POLICY "Users can update own profile" ON public.profiles FOR UPDATE USING (auth.uid() = id);
 
-CREATE POLICY "Users can insert own profile"
-  ON public.profiles
-  FOR INSERT
-  WITH CHECK (auth.uid() = id);
+DROP POLICY IF EXISTS "Users can insert own profile" ON public.profiles;
+CREATE POLICY "Users can insert own profile" ON public.profiles FOR INSERT WITH CHECK (auth.uid() = id);
 
 -- ============================================
 -- 2. HABITS TABLE
@@ -62,25 +57,17 @@ CREATE INDEX IF NOT EXISTS habits_user_id_idx ON public.habits(user_id);
 ALTER TABLE public.habits ENABLE ROW LEVEL SECURITY;
 
 -- Policies: Users can only access their own habits
-CREATE POLICY "Users can view own habits"
-  ON public.habits
-  FOR SELECT
-  USING (auth.uid() = user_id);
+DROP POLICY IF EXISTS "Users can view own habits" ON public.habits;
+CREATE POLICY "Users can view own habits" ON public.habits FOR SELECT USING (auth.uid() = user_id);
 
-CREATE POLICY "Users can insert own habits"
-  ON public.habits
-  FOR INSERT
-  WITH CHECK (auth.uid() = user_id);
+DROP POLICY IF EXISTS "Users can insert own habits" ON public.habits;
+CREATE POLICY "Users can insert own habits" ON public.habits FOR INSERT WITH CHECK (auth.uid() = user_id);
 
-CREATE POLICY "Users can update own habits"
-  ON public.habits
-  FOR UPDATE
-  USING (auth.uid() = user_id);
+DROP POLICY IF EXISTS "Users can update own habits" ON public.habits;
+CREATE POLICY "Users can update own habits" ON public.habits FOR UPDATE USING (auth.uid() = user_id);
 
-CREATE POLICY "Users can delete own habits"
-  ON public.habits
-  FOR DELETE
-  USING (auth.uid() = user_id);
+DROP POLICY IF EXISTS "Users can delete own habits" ON public.habits;
+CREATE POLICY "Users can delete own habits" ON public.habits FOR DELETE USING (auth.uid() = user_id);
 
 -- ============================================
 -- 3. CHECK_INS TABLE
@@ -106,20 +93,14 @@ CREATE INDEX IF NOT EXISTS check_ins_date_idx ON public.check_ins(date);
 ALTER TABLE public.check_ins ENABLE ROW LEVEL SECURITY;
 
 -- Policies: Users can only access their own check-ins
-CREATE POLICY "Users can view own check_ins"
-  ON public.check_ins
-  FOR SELECT
-  USING (auth.uid() = user_id);
+DROP POLICY IF EXISTS "Users can view own check_ins" ON public.check_ins;
+CREATE POLICY "Users can view own check_ins" ON public.check_ins FOR SELECT USING (auth.uid() = user_id);
 
-CREATE POLICY "Users can insert own check_ins"
-  ON public.check_ins
-  FOR INSERT
-  WITH CHECK (auth.uid() = user_id);
+DROP POLICY IF EXISTS "Users can insert own check_ins" ON public.check_ins;
+CREATE POLICY "Users can insert own check_ins" ON public.check_ins FOR INSERT WITH CHECK (auth.uid() = user_id);
 
-CREATE POLICY "Users can delete own check_ins"
-  ON public.check_ins
-  FOR DELETE
-  USING (auth.uid() = user_id);
+DROP POLICY IF EXISTS "Users can delete own check_ins" ON public.check_ins;
+CREATE POLICY "Users can delete own check_ins" ON public.check_ins FOR DELETE USING (auth.uid() = user_id);
 
 -- ============================================
 -- 4. HELPER FUNCTION: Auto-create profile
