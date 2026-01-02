@@ -1,0 +1,67 @@
+.dashboard-header {
+    padding: var(--space-6) 0 var(--space-4);
+}
+
+.dashboard-greeting {
+    margin-bottom: var(--space-2);
+}
+
+.dashboard-date {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+/* Progress Card */
+.dashboard-progress-section {
+    margin-bottom: var(--space-6);
+}
+
+.dashboard-progress-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    background: var(--color-bg-elevated);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-neutral-100);
+}
+
+.dashboard-progress-info {
+    flex: 1;
+}
+
+.dashboard-progress-info h3 {
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0 0 var(--space-1) 0;
+}
+
+.dashboard-progress-info p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: var(--leading-relaxed);
+}
+
+/* No habits message */
+.dashboard-no-habits {
+    text-align: center;
+    padding: var(--space-8) var(--space-4);
+    color: var(--color-text-muted);
+}
+
+.dashboard-no-habits p {
+    font-size: var(--text-sm);
+    margin: 0;
+}
+
+/* Animations */
+@media (prefers-reduced-motion: no-preference) {
+    .dashboard-progress-card {
+        animation: scaleIn var(--duration-normal) var(--ease-out);
+    }
+}

@@ -1,0 +1,51 @@
+.calendar-page .page-header {
+    padding-bottom: var(--space-4);
+}
+
+/* Habit Filter */
+.calendar-filter {
+    display: flex;
+    gap: var(--space-2);
+    overflow-x: auto;
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-2);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.calendar-filter::-webkit-scrollbar {
+    display: none;
+}
+
+.filter-chip {
+    --chip-color: var(--color-primary);
+
+    flex-shrink: 0;
+    padding: var(--space-2) var(--space-4);
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+    white-space: nowrap;
+}
+
+.filter-chip:hover {
+    border-color: var(--color-neutral-300);
+    background: var(--color-neutral-100);
+}
+
+.filter-chip.active {
+    color: white;
+    background: var(--chip-color);
+    border-color: var(--chip-color);
+}
+
+.filter-chip:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}

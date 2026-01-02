@@ -1,0 +1,116 @@
+.habit-form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Frequency Options */
+.frequency-options {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.frequency-option {
+    flex: 1;
+    padding: var(--space-3) var(--space-4);
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    background: var(--color-bg);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+}
+
+.frequency-option:hover {
+    border-color: var(--color-neutral-300);
+    background: var(--color-neutral-100);
+}
+
+.frequency-option.active {
+    color: var(--color-primary);
+    background: var(--color-primary-50);
+    border-color: var(--color-primary);
+}
+
+/* Day Selector */
+.day-selector {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    animation: slideUp var(--duration-fast) var(--ease-out);
+}
+
+.day-button {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    background: var(--color-bg);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+}
+
+.day-button:hover {
+    border-color: var(--color-sage);
+    background: var(--color-sage-light);
+}
+
+.day-button.active {
+    color: white;
+    background: var(--color-sage);
+    border-color: var(--color-sage);
+}
+
+/* Color Picker */
+.color-picker {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.color-option {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+    position: relative;
+}
+
+.color-option:hover {
+    transform: scale(1.1);
+}
+
+.color-option.active {
+    border-color: var(--color-text);
+    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px currentColor;
+}
+
+.color-option:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-neutral-100);
+}
+
+.form-actions .btn {
+    flex: 1;
+}

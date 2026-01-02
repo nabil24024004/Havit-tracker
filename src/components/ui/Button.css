@@ -1,0 +1,29 @@
+.btn-loading {
+    position: relative;
+    color: transparent !important;
+}
+
+.btn-loading .spinner {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.spinner-sm {
+    width: 18px;
+    height: 18px;
+    border-width: 2px;
+}
+
+.btn-icon-left,
+.btn-icon-right {
+    display: flex;
+    align-items: center;
+}
+
+.btn-icon-left svg,
+.btn-icon-right svg {
+    width: 18px;
+    height: 18px;
+}

@@ -1,0 +1,103 @@
+.check-toggle {
+    --toggle-color: var(--color-sage);
+    --toggle-color-light: var(--color-sage-light);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--color-neutral-300);
+    background: transparent;
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+    flex-shrink: 0;
+}
+
+.check-toggle:hover:not(:disabled) {
+    border-color: var(--toggle-color);
+    background: var(--toggle-color-light);
+}
+
+.check-toggle:focus-visible {
+    outline: 2px solid var(--toggle-color);
+    outline-offset: 2px;
+}
+
+.check-toggle:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Sizes */
+.check-toggle-sm {
+    width: 36px;
+    height: 36px;
+}
+
+.check-toggle-md {
+    width: 48px;
+    height: 48px;
+}
+
+.check-toggle-lg {
+    width: 56px;
+    height: 56px;
+}
+
+/* Icon */
+.check-toggle .check-icon {
+    color: transparent;
+    transition: all var(--duration-fast) var(--ease-out);
+}
+
+.check-toggle-sm .check-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.check-toggle-md .check-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.check-toggle-lg .check-icon {
+    width: 28px;
+    height: 28px;
+}
+
+/* Checked state */
+.check-toggle.checked {
+    border-color: var(--toggle-color);
+    background: var(--toggle-color);
+}
+
+.check-toggle.checked .check-icon {
+    color: white;
+}
+
+/* Animation */
+.check-toggle.animating.checked {
+    animation: checkPulse var(--duration-normal) var(--ease-out);
+}
+
+@keyframes checkPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    .check-toggle.animating.checked {
+        animation: none;
+    }
+}
