@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { getDailyQuote } from '../data/motivations';
+import { getDailyMotivation } from '../data/motivations';
 
 export function useMotivation() {
-    const quote = useMemo(() => getDailyQuote(), []);
+    const quote = useMemo(() => getDailyMotivation(), []);
 
     return {
         quote,

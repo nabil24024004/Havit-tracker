@@ -98,7 +98,6 @@ export function WeekTable() {
                     {weekDays.map((date, dayIndex) => {
                         const isToday = formatDate(date) === formatDate(today);
                         const dayProgress = getDayProgress(date);
-                        const isPast = date < today && !isToday;
                         const isFuture = date > today;
 
                         return (

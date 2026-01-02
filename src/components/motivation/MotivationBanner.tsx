@@ -10,7 +10,7 @@ export function MotivationBanner() {
             <div className="motivation-icon" aria-hidden="true">
                 <Sparkles size={18} />
             </div>
-            <p className="motivation-text">{quote}</p>
+            <p className="motivation-text">{quote.text}</p>
         </div>
     );
 }

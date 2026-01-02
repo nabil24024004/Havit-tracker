@@ -11,7 +11,3 @@
     color: var(--color-text);
     margin: 0;
 }
-
-.modal-body {
-    /* Allow scrolling if content is too long */
-}

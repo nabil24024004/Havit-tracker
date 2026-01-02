@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Trophy, Lock, Clock, CheckCircle } from 'lucide-react';
+import { Lock, CheckCircle, Clock } from 'lucide-react';
 import { useCheckIns } from '../../hooks/useCheckIns';
 import { useHabits } from '../../hooks/useHabits';
 import { formatDate, isHabitScheduledForDay } from '../../lib/utils';
@@ -92,7 +92,7 @@ export function MilestoneTable() {
             {milestoneStatuses.map((milestone) => (
                 <div
                     key={milestone.days}
-                    className={`milestone-row ${milestone.isAchieved ? 'is-achieved' : ''} ${milestone.isLocked ? 'is-locked' : ''}`}
+                    className={`milestone - row ${milestone.isAchieved ? 'is-achieved' : ''} ${milestone.isLocked ? 'is-locked' : ''} `}
                 >
                     <div className="milestone-icon">
                         {milestone.isAchieved ? (
@@ -114,7 +114,7 @@ export function MilestoneTable() {
                     </div>
 
                     <div
-                        className={`milestone-status ${milestone.isAchieved ? 'is-achieved' : ''} ${milestone.isInProgress ? 'is-progress' : ''}`}
+                        className={`milestone - status ${milestone.isAchieved ? 'is-achieved' : ''} ${milestone.isInProgress ? 'is-progress' : ''} `}
                     >
                         {milestone.isAchieved ? 'Achieved' : milestone.isInProgress ? 'In Progress' : 'Locked'}
                     </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useHabits } from '../../hooks/useHabits';
 
 const HABIT_ICONS = ['📚', '💪', '🧘', '💧', '🏃', '✍️', '🎯', '💤', '🥗', '🎨'];
