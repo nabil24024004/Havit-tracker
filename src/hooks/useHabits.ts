@@ -30,6 +30,7 @@ export function useHabits() {
             return (data || []) as Habit[];
         },
         enabled: !!user,
+        staleTime: 1000 * 60 * 5, // 5 minutes
     });
 
     // Fetch all habits including archived
@@ -51,6 +52,7 @@ export function useHabits() {
             return (data || []) as Habit[];
         },
         enabled: !!user,
+        staleTime: 1000 * 60 * 5, // 5 minutes
     });
 
     // Create a new habit

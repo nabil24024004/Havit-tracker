@@ -59,6 +59,7 @@ export function useCheckIns(options: UseCheckInsOptions = {}) {
             return (data || []) as CheckIn[];
         },
         enabled: !!user,
+        staleTime: 1000 * 60 * 2, // 2 minutes
     });
 
     // Create a check-in
