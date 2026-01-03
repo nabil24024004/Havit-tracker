@@ -75,36 +75,77 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
     // Handle auth state changes
     useEffect(() => {
-        // Get initial session with error handling
+        let isMounted = true;
+
+        // Get initial session with error handling and refresh
         const initSession = async () => {
             try {
+                // First, try to get existing session
                 const { data: { session }, error } = await supabase.auth.getSession();
 
                 if (error) {
                     console.error('Error getting session:', error);
-                    setIsLoading(false);
+                    if (isMounted) setIsLoading(false);
                     return;
                 }
 
-                setSession(session);
-                setUser(session?.user ?? null);
+                // If we have a session, try refreshing it to ensure it's valid
+                if (session) {
+                    const { data: refreshed, error: refreshError } = await supabase.auth.refreshSession();
 
-                if (session?.user) {
-                    try {
-                        const profileData = await fetchProfile(session.user.id);
-                        setProfile(profileData);
-                    } catch (profileError) {
-                        console.error('Error fetching profile:', profileError);
+                    if (refreshError) {
+                        // Session is invalid/expired, clear it
+                        console.warn('Session refresh failed, clearing auth state');
+                        await supabase.auth.signOut();
+                        if (isMounted) {
+                            setSession(null);
+                            setUser(null);
+                            setProfile(null);
+                            setIsLoading(false);
+                        }
+                        return;
+                    }
+
+                    // Use refreshed session
+                    if (isMounted && refreshed.session) {
+                        setSession(refreshed.session);
+                        setUser(refreshed.session.user);
+
+                        try {
+                            const profileData = await fetchProfile(refreshed.session.user.id);
+                            if (isMounted) setProfile(profileData);
+                        } catch (profileError) {
+                            console.error('Error fetching profile:', profileError);
+                        }
+                    }
+                } else {
+                    // No session
+                    if (isMounted) {
+                        setSession(null);
+                        setUser(null);
                     }
                 }
             } catch (error) {
                 console.error('Auth initialization error:', error);
             } finally {
-                setIsLoading(false);
+                if (isMounted) setIsLoading(false);
             }
         };
 
+        // Add a timeout fallback to prevent infinite loading
+        const timeout = setTimeout(() => {
+            if (isMounted) {
+                console.warn('Auth initialization timeout, forcing loading complete');
+                setIsLoading(false);
+            }
+        }, 5000);
+
         initSession();
+
+        return () => {
+            isMounted = false;
+            clearTimeout(timeout);
+        };
 
         // Listen for auth changes
         const { data: { subscription } } = supabase.auth.onAuthStateChange(
