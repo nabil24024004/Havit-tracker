@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import { Calendar } from 'lucide-react';
-import { getDailyMotivation } from '../../data/motivations';
+import { useMotivation } from '../../hooks/useMotivation';
 
 export function MotivationModule() {
     const today = new Date();
-    const quote = useMemo(() => getDailyMotivation(), []);
+    const { quote } = useMotivation();
 
     // Calculate days left in month
     const daysLeftInMonth = useMemo(() => {

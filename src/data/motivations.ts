@@ -1,7 +1,7 @@
 // Stoic, grounded motivational quotes for daily rotation
 // The tone is effortful, serious, and focused - never playful
 
-interface Motivation {
+export interface Motivation {
     text: string;
     author?: string;
 }
@@ -41,17 +41,16 @@ const motivations: Motivation[] = [
 ];
 
 /**
- * Get the daily motivation quote based on the current day of the year
- * This ensures all users see the same quote on the same day
+ * Get the motivation quote based on the current 15-minute interval
+ * This rotates the quote every 15 minutes for fresh inspiration
  */
 export function getDailyMotivation(): Motivation {
     const now = new Date();
-    const start = new Date(now.getFullYear(), 0, 0);
-    const diff = now.getTime() - start.getTime();
-    const oneDay = 1000 * 60 * 60 * 24;
-    const dayOfYear = Math.floor(diff / oneDay);
+    // Create a 15-minute interval index
+    const fifteenMinutes = 15 * 60 * 1000;
+    const intervalIndex = Math.floor(now.getTime() / fifteenMinutes);
 
-    return motivations[dayOfYear % motivations.length];
+    return motivations[intervalIndex % motivations.length];
 }
 
 export { motivations };
