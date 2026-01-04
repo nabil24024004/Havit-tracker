@@ -2,7 +2,7 @@ import { useMemo, useCallback } from 'react';
 import { Check } from 'lucide-react';
 import { useHabits } from '../../hooks/useHabits';
 import { useCheckIns } from '../../hooks/useCheckIns';
-import { formatDate, isHabitScheduledForDay } from '../../lib/utils';
+import { formatDate, isHabitScheduledForDay, isPast } from '../../lib/utils';
 
 export function WeekTable() {
     const { habits } = useHabits();
@@ -111,6 +111,7 @@ export function WeekTable() {
                                 {habits.map((habit) => {
                                     const isScheduled = isHabitScheduledForDay(habit.frequency, habit.custom_days, date);
                                     const checked = isChecked(habit.id, date);
+                                    const isPastDay = isPast(date);
 
                                     if (!isScheduled) {
                                         return (
@@ -124,10 +125,11 @@ export function WeekTable() {
                                         <td key={habit.id} className="cell-checkbox">
                                             <button
                                                 type="button"
-                                                className={`check-cell ${checked ? 'is-checked' : ''}`}
+                                                className={`check-cell ${checked ? 'is-checked' : ''} ${isPastDay ? 'is-locked' : ''}`}
                                                 onClick={() => handleToggle(habit.id, date)}
-                                                disabled={isFuture || isToggling}
+                                                disabled={isFuture || isPastDay || isToggling}
                                                 aria-label={`${checked ? 'Uncheck' : 'Check'} ${habit.name} for ${dayNames[dayIndex]}`}
+                                                title={isPastDay ? 'Past days cannot be edited' : undefined}
                                             >
                                                 {checked && <Check size={14} />}
                                             </button>

@@ -362,6 +362,17 @@ a:hover {
   color: var(--text-muted);
 }
 
+.check-cell.is-locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--state-locked);
+}
+
+.check-cell.is-locked:hover {
+  background: var(--state-locked);
+  border-color: transparent;
+}
+
 /* ============================================
    7. PROGRESS BAR
    ============================================ */
